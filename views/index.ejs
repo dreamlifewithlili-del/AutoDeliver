@@ -1,0 +1,76 @@
+<% layout('layout') %>
+<h2>Dashboard</h2>
+
+<h3>Active Mappings</h3>
+<table>
+  <thead>
+    <tr>
+      <th>Product Identifier</th>
+      <th>Via</th>
+      <th>Content</th>
+      <th>Template</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <% if (!mappings || mappings.length === 0) { %>
+      <tr><td colspan="5">No mappings. <a href="/mappings/new">Create one</a>.</td></tr>
+    <% } else { %>
+      <% mappings.forEach(m => { %>
+        <tr>
+          <td><%= m.product_identifier %></td>
+          <td><%= m.delivery_via %></td>
+          <td>
+            <% if (m.content_type === 'file') { %>
+              File: <code><%= m.file_path %></code>
+            <% } else { %>
+              Link: <code><%= m.link_url %></code>
+            <% } %>
+          </td>
+          <td><%= (m.template_subject||'') %></td>
+          <td><a href="/mappings/<%= m.id %>/edit">Edit</a></td>
+        </tr>
+      <% }); %>
+    <% } %>
+  </tbody>
+</table>
+
+<h3>Recent Deliveries</h3>
+<table>
+  <thead>
+    <tr>
+      <th>When</th>
+      <th>Order</th>
+      <th>Product</th>
+      <th>Email</th>
+      <th>Status</th>
+      <th>Attempts</th>
+      <th>Error</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% if (!deliveries || deliveries.length === 0) { %>
+      <tr><td colspan="7">No deliveries yet.</td></tr>
+    <% } else { %>
+      <% deliveries.forEach(d => { %>
+        <tr>
+          <td><%= new Date(d.created_at * 1000).toLocaleString() %></td>
+          <td><%= d.order_id %></td>
+          <td><%= d.product_name %></td>
+          <td><%= d.customer_email %></td>
+          <td>
+            <% if (d.status === 'sent') { %>
+              <span class="status-pill pill-ok">sent</span>
+            <% } else if (d.status === 'failed') { %>
+              <span class="status-pill pill-fail">failed</span>
+            <% } else { %>
+              <span class="status-pill"> <%= d.status %> </span>
+            <% } %>
+          </td>
+          <td><%= d.attempts %></td>
+          <td><%= d.last_error || '' %></td>
+        </tr>
+      <% }); %>
+    <% } %>
+  </tbody>
+</table>

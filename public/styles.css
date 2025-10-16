@@ -1,0 +1,14 @@
+body { font-family: Inter, system-ui, Arial, sans-serif; margin: 0; color: #111; }
+header { background: #111; color: #fff; padding: 12px 20px; }
+header a { color: #fff; margin-right: 14px; text-decoration: none; }
+.container { padding: 20px; max-width: 980px; margin: 0 auto; }
+nav { margin-bottom: 12px; }
+label { display:block; margin-top: 10px; font-weight: 600; }
+input[type=text], input[type=email], input[type=number], input[type=password], textarea, select { width: 100%; padding: 10px; margin-top: 6px; border: 1px solid #ccc; border-radius: 6px; }
+button { background: #111; color: #fff; padding: 10px 14px; border: 0; border-radius: 6px; cursor: pointer; margin-top: 12px; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 8px; border-bottom: 1px solid #eee; }
+.status-pill { display:inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px; }
+.pill-ok { background:#e8f8ec; color:#0a7d2b; }
+.pill-fail { background:#fde8e8; color:#a51111; }
+footer { color:#666; padding:20px; text-align:center; }

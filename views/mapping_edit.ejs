@@ -1,0 +1,55 @@
+<% layout('layout') %>
+<h2><%= mapping ? 'Edit Mapping' : 'New Mapping' %></h2>
+<form method="post" action="<%= mapping ? ('/mappings/' + mapping.id) : '/mappings' %>
+  <label>Product Identifier
+    <input type="text" name="product_identifier" value="<%= mapping ? mapping.product_identifier : '' %>" required />
+    <small>Match by SKU, title, product:ID, or variant:ID</small>
+  </label>
+
+  <label>Delivery Via
+    <select name="delivery_via">
+      <option value="email" <%= mapping && mapping.delivery_via==='email' ? 'selected' : '' %>>Email</option>
+    </select>
+  </label>
+
+  <label>Content Type
+    <select name="content_type">
+      <option value="file" <%= mapping && mapping.content_type==='file' ? 'selected' : '' %>>File</option>
+      <option value="link" <%= mapping && mapping.content_type==='link' ? 'selected' : '' %>>Link</option>
+    </select>
+  </label>
+
+  <div id="fileFields" style="display:<%= mapping && mapping.content_type==='link' ? 'none' : 'block' %>">
+    <label>File Path (relative or absolute)
+      <input type="text" name="file_path" value="<%= mapping ? (mapping.file_path||'') : '' %>" />
+    </label>
+  </div>
+
+  <div id="linkFields" style="display:<%= mapping && mapping.content_type==='link' ? 'block' : 'none' %>">
+    <label>Link URL
+      <input type="text" name="link_url" value="<%= mapping ? (mapping.link_url||'') : '' %>" />
+    </label>
+  </div>
+
+  <label>Subject Template
+    <input type="text" name="template_subject" value="<%= mapping ? (mapping.template_subject||'') : '' %>" />
+  </label>
+
+  <label>Body Template
+    <textarea name="template_body" rows="8"><%= mapping ? (mapping.template_body||'') : '' %></textarea>
+  </label>
+
+  <button type="submit"><%= mapping ? 'Save' : 'Create' %></button>
+</form>
+
+<script>
+  const contentType = document.querySelector('select[name=content_type]');
+  const ff = document.getElementById('fileFields');
+  const lf = document.getElementById('linkFields');
+  function sync() {
+    if (contentType.value === 'file') { ff.style.display = 'block'; lf.style.display = 'none'; }
+    else { ff.style.display = 'none'; lf.style.display = 'block'; }
+  }
+  contentType.addEventListener('change', sync);
+  sync();
+</script>

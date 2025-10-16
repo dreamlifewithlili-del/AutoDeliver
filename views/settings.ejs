@@ -1,0 +1,32 @@
+<% layout('layout') %>
+<h2>Settings</h2>
+<form method="post" action="/settings">
+  <h3>Shopify</h3>
+  <label>Webhook Secret
+    <input type="password" name="shopify_webhook_secret" value="<%= cfg.shopifyWebhookSecret %>" />
+  </label>
+
+  <h3>SMTP</h3>
+  <label>SMTP Host
+    <input type="text" name="smtp_host" value="<%= cfg.smtp.host %>" />
+  </label>
+  <label>SMTP Port
+    <input type="number" name="smtp_port" value="<%= cfg.smtp.port %>" />
+  </label>
+  <label>SMTP User
+    <input type="text" name="smtp_user" value="<%= cfg.smtp.user %>" />
+  </label>
+  <label>SMTP Pass
+    <input type="password" name="smtp_pass" value="<%= cfg.smtp.pass %>" />
+  </label>
+  <label>From
+    <input type="text" name="smtp_from" value="<%= cfg.smtp.from %>" />
+  </label>
+
+  <h3>Alerts</h3>
+  <label>Creator Alert Email
+    <input type="email" name="creator_alert_email" value="<%= cfg.alerts.creatorEmail %>" />
+  </label>
+
+  <button type="submit">Save</button>
+</form>
